@@ -304,8 +304,10 @@ var PAYBOX_URL = '';
 // dress-code collage: real dance video (blush baked in, plain H.264). Frames 0-80 = one-by-one entrance, then a seamless dance loop.
 (function(){
  var box=document.querySelector('[data-collage]');if(!box)return;
- var v=box.querySelector('video'),LS=80/24,LE=224/24,started=false,tried=0;
- v.muted=true;v.defaultMuted=true;v.loop=false;v.playsInline=true;
+ var v=box.querySelector('video'),LS=80/24,LE=224/24,started=false,triggered=false;
+ var pool=document.querySelector('.swim')||box;
+ v.muted=true;v.defaultMuted=true;v.loop=false;v.playsInline=true;v.autoplay=false;v.removeAttribute('autoplay');
+ try{v.pause()}catch(e){}
  function play(){var p;try{p=v.play()}catch(e){}if(p&&p.catch)p.catch(function(){})}
  function begin(){ if(started)return;started=true;try{v.currentTime=0}catch(e){}play();
   // if the phone refuses to autoplay (Low Power Mode), show a full dancing frame and start on the first touch
@@ -316,13 +318,25 @@ var PAYBOX_URL = '';
  v.addEventListener('timeupdate',function(){if(v.currentTime>=LE-.1)loopBack()});
  setInterval(function(){if(!v.paused&&v.currentTime>=LE-.08)loopBack()},25);
  var vis=true;
- function kick(){if(started&&vis&&v.paused&&!document.hidden){if(v.ended||v.currentTime<=0.05)try{v.currentTime=0}catch(e){}play()}}
+ // low-power-mode fallback: only ever acts AFTER the collage has been triggered
+ function kick(){if(!triggered)return;if(started&&vis&&v.paused&&!document.hidden){if(v.ended||v.currentTime<=0.05)try{v.currentTime=0}catch(e){}play()}}
  ['touchstart','touchend','click','keydown','scroll','pointerdown'].forEach(function(ev){window.addEventListener(ev,kick,{passive:true})});
  document.addEventListener('visibilitychange',kick);
  window.addEventListener('pageshow',kick);
- if(!('IntersectionObserver' in window)){begin();return}
- new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){if(!started)begin();else kick()}else if(started&&!v.paused){v.pause()}},{threshold:0.2}).observe(box);
- window.addEventListener('load',function(){var r=box.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)begin()});
+ // pause/resume only (never starts) once playing
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!started)return;if(vis)kick();else if(!v.paused)v.pause()},{threshold:0.05}).observe(box);
+ }
+ // trigger: the top of the pool line enters the viewport (whole collage section is then on screen)
+ function check(){if(triggered)return;var r=pool.getBoundingClientRect();if(r.top<=innerHeight&&r.bottom>=0)trigger()}
+ function trigger(){if(triggered)return;triggered=true;window.__collageTriggered=true;begin();
+  window.removeEventListener('scroll',check);window.removeEventListener('resize',check)}
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){trigger();io.disconnect()}})},{threshold:0.01,rootMargin:'0px'});
+  io.observe(pool);
+ }
+ window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
+ window.addEventListener('load',check);setTimeout(check,300);
 })();
 </script>
 <script>
