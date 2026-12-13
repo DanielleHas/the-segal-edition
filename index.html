@@ -51,14 +51,25 @@ section{position:relative;text-align:center;overflow:hidden}
 .br2{width:170px;right:-86px;bottom:-62px;transform:rotate(40deg) scaleX(-1)}
 .br1{width:225px;right:-96px;bottom:99px;transform:rotate(8deg)}
 .hero .stack{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-top:0;position:relative;z-index:4}
-.wm{display:block;width:min(66%,300px)}
-.hero .stack{padding-top:clamp(40px,9svh,90px)}
-.face{display:block;width:min(40%,210px,22svh);margin-top:clamp(14px,3svh,26px)}
+.wm{display:block;width:min(67%,310px)}
+.hero .stack{padding-top:0;padding-bottom:clamp(24px,12svh,110px)}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.46em;text-indent:.46em;color:rgba(74,20,30,.72);margin-bottom:clamp(12px,2.4svh,20px)}
+.face{display:block;width:min(44%,230px,24svh);height:auto;margin-top:clamp(14px,3svh,26px);overflow:visible}
 .slogan{display:block;width:min(78%,360px);margin-top:clamp(14px,2.8svh,24px)}
-.teaser{position:relative;z-index:4;width:100%;padding:0 0 calc(102px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}
-.teaser .when{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:.2em;text-indent:.2em;color:var(--ink)}
+.teaser{position:relative;z-index:4;width:100%;padding:0 0 calc(116px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
 .chev{width:22px;height:22px;animation:bob 2s ease-in-out infinite;opacity:.75}
 @keyframes bob{50%{transform:translateY(5px)}}
+/* live pen drawing of the portrait (mask reveal; mask is removed afterwards so the final art is the untouched PNG) */
+.draw path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:pen var(--l) linear var(--t) forwards}
+@keyframes pen{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
+.draw .fillrest{opacity:0;animation:fillin .35s ease-out 1.85s forwards}
+@keyframes fillin{to{opacity:1}}
+.hero.drawn .draw image{mask:none;-webkit-mask:none}
+@media (prefers-reduced-motion:reduce){.draw image{mask:none;-webkit-mask:none}.draw path{animation:none}.glints i{animation:none!important}.chev{animation:none}}
+/* soft mirror-ball light spots on the wall */
+.glints{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.glints i{position:absolute;width:var(--s);height:var(--s);border-radius:34%;background:radial-gradient(circle at 50% 50%,rgba(255,246,244,.95) 0,rgba(255,240,238,.55) 38%,rgba(255,236,234,0) 72%);opacity:var(--o);filter:blur(1.2px);transform:rotate(18deg);animation:glint var(--dur) ease-in-out var(--dl) infinite alternate}
+@keyframes glint{0%{transform:translate(0,0) rotate(18deg) scale(.9);opacity:calc(var(--o)*.35)}50%{opacity:var(--o)}100%{transform:translate(var(--dx),var(--dy)) rotate(30deg) scale(1.12);opacity:calc(var(--o)*.5)}}
 @media (max-width:899px) and (max-height:760px){
  .tl1{width:180px;left:-92px;top:-70px}.tl2{width:128px;left:-74px;top:74px}
  .tr1{width:158px;right:-82px;top:-66px}.tr2{width:160px;right:-90px;top:50px}
@@ -137,13 +148,99 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
   <img class="ball hb back br2" src="assets/disco-silver.png" alt="">
   <img class="ball hb front br1" src="assets/disco-silver.png" alt="">
  </div>
+ <div class="glints" aria-hidden="true"><i style="left:8%;top:17%;--s:46px;--o:.46;--dx:22px;--dy:14px;--dur:19s;--dl:-3s"></i><i style="left:30%;top:9%;--s:26px;--o:.40;--dx:-16px;--dy:20px;--dur:23s;--dl:-9s"></i><i style="left:63%;top:13%;--s:38px;--o:.43;--dx:18px;--dy:-12px;--dur:21s;--dl:-5s"></i><i style="left:84%;top:30%;--s:52px;--o:.40;--dx:-20px;--dy:16px;--dur:26s;--dl:-12s"></i><i style="left:12%;top:41%;--s:30px;--o:.40;--dx:14px;--dy:-18px;--dur:22s;--dl:-7s"></i><i style="left:76%;top:52%;--s:34px;--o:.38;--dx:-18px;--dy:-14px;--dur:24s;--dl:-14s"></i><i style="left:44%;top:60%;--s:22px;--o:.35;--dx:20px;--dy:12px;--dur:20s;--dl:-2s"></i><i style="left:22%;top:67%;--s:40px;--o:.38;--dx:-12px;--dy:-16px;--dur:27s;--dl:-16s"></i><i style="left:55%;top:24%;--s:20px;--o:.32;--dx:-14px;--dy:14px;--dur:18s;--dl:-10s"></i><i style="left:91%;top:71%;--s:28px;--o:.35;--dx:-10px;--dy:-20px;--dur:25s;--dl:-6s"></i> </div>
  <div class="stack">
+  <div class="eyebrow">TURNING 40</div>
   <img class="wm" src="assets/wm-title-burg.png" alt="THE SEGAL EDITION">
-  <img class="face" src="assets/roy-face-dark-bold-burg.png" alt="Roy, line-art portrait">
+  <svg class="face draw" viewBox="0 0 570 642" role="img" aria-label="Roy, line-art portrait">
+  <defs><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="570" height="642">
+   <g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M235 31L251 29 252 30 256 30 263 32 274 38 284 48 289 56 293 70 293 86 291 90 291 95 290 96 289 97 290 97 290 96 291 97 290 97 286 100 283 98 281 98 279 96 280 82 278 75 273 66 263 56 254 50 237 43 229 42 228 41 214 41 213 42 201 44 195 46 193 48 189 49 184 53 181 54 171 65" pathLength="1" style="--t:0.0s;--l:0.118s"/>
+   <path d="M128 52L135 54 150 54 160 51 177 42 209 20 216 17 220 14 222 14 227 11 241 6 244 6 253 3 281 3 298 9 304 13 316 26 321 38 321 43 322 44 321 64 320 65 320 66 321 65 321 64 322 65 321 65 320 65 312 83 308 88 297 98 296 98 295 97 291 97" pathLength="1" style="--t:0.118s;--l:0.132s"/>
+   <path d="M296 98L296 99 297 98 297 101 297 106 298 107 304 107 305 106 313 105 322 101 327 100 337 95 344 93 348 93 349 92 350 91 354 85 357 84 366 77 368 77 369 76 377 62 377 61 377 55 374 48 368 43 364 41 359 41 357 39 357 38 358 35 363 31 374 30 379 32 385 38 387 42 387 46 388 47 388 59 389 60 390 61 389 61 389 60 388 61 389 61 391 62 397 62 398 63 408 63 409 64 418 65 427 68 445 78 461 93 466 100 472 112 476 126 476 146 473 150 469 152 466 147 466 140 465 139 464 131 456 113 451 106 440 95 434 91 433 92" pathLength="1" style="--t:0.25s;--l:0.188s"/>
+   <path d="M419 135L420 134 419 123 416 117 416 115 409 103 395 89 384 83 373 81 369 77 369 76 368 77" pathLength="1" style="--t:0.438s;--l:0.04s"/>
+   <path d="M377 62L378 62 377 61 387 62 388 61" pathLength="1" style="--t:0.473s;--l:0.04s"/>
+   <path d="M357 39L356 39 357 38 349 43 340 52 335 59 327 66 326 65 325 66 324 65 322 65 325 64 326 65 326 66 325 66 327 66" pathLength="1" style="--t:0.48s;--l:0.04s"/>
+   <path d="M350 91L350 92 350 93 349 92 350 92 351 94 356 94 357 95 367 97 379 104 388 113 393 120 398 131 399 142" pathLength="1" style="--t:0.506s;--l:0.04s"/>
+   <path d="M377 174L376 177 379 187 387 201 399 213 405 217 414 221 417 225 418 226 417 226 417 225 414 229 405 230 401 232 400 232 392 232 391 233 386 233 385 234 356 238 352 235 341 235 340 234 339 233 339 234 337 236 327 236 326 237 306 239 305 240 300 240 295 242 291 242 290 243 275 246 255 253 243 259 237 260 236 259 237 251 245 243 262 235 274 231 277 231 281 229 297 227 298 226 321 226 322 227 334 228 336 229 339 233 340 234" pathLength="1" style="--t:0.541s;--l:0.171s"/>
+   <path d="M356 238L355 239 355 244 349 248 347 252 348 277 347 278 346 289 339 303 332 309 323 314 312 318 309 318 300 321 295 321 294 322 275 322 263 318 248 304 237 287 231 274 230 273 231 272 232 267 236 263 237 260" pathLength="1" style="--t:0.712s;--l:0.096s"/>
+   <path d="M231 272L231 273 230 273 228 272 223 272 222 271 210 271 203 273 193 278 192 279 192 278 193 278 191 278 183 273 180 273 176 270 175 269 175 270 176 270 174 271 144 272 143 273 137 273 136 274 127 275 122 277 114 277 113 276 113 275 113 274 112 274 111 273 112 270 118 265 126 262 141 260 142 259 158 259 159 260 168 261 174 265 175 269" pathLength="1" style="--t:0.808s;--l:0.099s"/>
+   <path d="M191 278L192 279 191 281 191 293 190 294 190 302 189 303 188 315 185 325 180 334 171 342 156 349 153 349 145 352 140 352 139 353 130 353 129 354 128 353 119 353 109 348 101 340 93 327 93 325 88 315 85 304 81 301 77 301 74 297 74 294 76 291 104 281 107 281 112 276 113 275 112 274 114 273 115 274 114 275 113 274 114 275 113 276 112 276" pathLength="1" style="--t:0.907s;--l:0.114s"/>
+   <path d="M128 353L129 353 129 354 129 361 134 376 136 379 140 391 150 410 150 412 155 422 159 426 161 432 166 441 177 455 180 461 184 465 187 466 188 466 189 465 189 459 187 454" pathLength="1" style="--t:1.021s;--l:0.063s"/>
+   <path d="M187 466L188 467 188 466 191 472 191 475 193 477 196 488 199 494 204 496 205 496 206 495 206 488 204 483" pathLength="1" style="--t:1.084s;--l:0.04s"/>
+   <path d="M204 496L205 497 205 496 208 503 215 510 217 516 217 517 216 518 216 517 217 516 218 517 217 517 216 517 216 525 217 526 217 531 219 537 219 564 218 565 215 579 210 587" pathLength="1" style="--t:1.108s;--l:0.051s"/>
+   <path d="M231 520L228 521 223 518 218 517" pathLength="1" style="--t:1.159s;--l:0.04s"/>
+   <path d="M231 517L232 517 233 514 230 509 231 505" pathLength="1" style="--t:1.165s;--l:0.04s"/>
+   <path d="M231 517L230 518 231 519 232 518 231 517 232 518 232 519 231 520 231 519 232 520 232 519 231 519 232 520 245 527 249 527 250 528 256 528 257 527 258 526 253 518 248 513 244 506 242 499 242 489 243 487" pathLength="1" style="--t:1.172s;--l:0.043s"/>
+   <path d="M274 497L274 500 275 501 275 513 272 520 271 526 271 527 270 527 271 526 272 527 283 526 290 521 290 520 290 519 293 501" pathLength="1" style="--t:1.215s;--l:0.04s"/>
+   <path d="M308 507L307 506 307 503 309 498 308 494" pathLength="1" style="--t:1.252s;--l:0.04s"/>
+   <path d="M308 507L309 507 309 508 308 507 310 506 311 507 310 508 309 507 310 508 309 509 309 508 309 510 310 511 316 510 321 505 322 506 327 505 338 493 336 491 337 489 337 483 338 482 338 471 332 453 333 451" pathLength="1" style="--t:1.258s;--l:0.044s"/>
+   <path d="M322 462L321 465 323 468 324 485 320 497 320 502 321 503 322 502 323 503 324 502 323 501 322 502 322 503 321 503 321 504 322 503 323 503 321 505" pathLength="1" style="--t:1.302s;--l:0.04s"/>
+   <path d="M309 510L305 515 299 520 291 520 290 519 291 520 290 521" pathLength="1" style="--t:1.331s;--l:0.04s"/>
+   <path d="M272 527L271 527 259 527 258 526 258 527 257 527 259 527" pathLength="1" style="--t:1.343s;--l:0.04s"/>
+   <path d="M338 493L342 491 345 491 351 484 350 483 350 479 352 472 352 455 345 437 345 425 346 423" pathLength="1" style="--t:1.354s;--l:0.04s"/>
+   <path d="M388 428L388 439 386 444 386 451 387 452 392 451 398 445 406 431 404 429 403 411 399 401" pathLength="1" style="--t:1.39s;--l:0.04s"/>
+   <path d="M418 402L415 399 413 390 405 372 405 365 404 364 404 358 405 356" pathLength="1" style="--t:1.428s;--l:0.04s"/>
+   <path d="M419 356L414 354 411 348 408 338 408 324" pathLength="1" style="--t:1.45s;--l:0.04s"/>
+   <path d="M441 317L455 304 458 297 458 290 453 281 444 273 443 267 445 260 450 252 460 242 464 240 471 240 472 239 471 232 467 226 466 225 467 224 470 217 470 199 465 183 465 166 467 162 469 152" pathLength="1" style="--t:1.467s;--l:0.085s"/>
+   <path d="M467 224L467 225 466 225 465 224 454 224 447 227 440 228 439 229 439 228 437 226 428 226 427 227 425 226 418 226" pathLength="1" style="--t:1.552s;--l:0.04s"/>
+   <path d="M401 232L401 233 400 232 402 241 406 248 406 250 409 254 414 270 414 276 415 277 415 296 414 297 414 303 413 304 413 313 421 342 421 352 422 354 420 356 419 356 420 357 420 356 422 364 422 368 423 369 423 376 424 377 424 399 420 402 419 402 418 402 419 403 420 402 419 403 415 423 411 429 409 429 406 431" pathLength="1" style="--t:1.578s;--l:0.104s"/>
+   <path d="M386 451L386 452 386 453 387 452 386 452 383 458 368 474 360 481 351 484" pathLength="1" style="--t:1.682s;--l:0.04s"/>
+   <path d="M439 350L439 349 438 349 436 348 439 350 440 349 447 349 455 345 469 332 476 322 483 305 483 302 485 297 485 292 486 291 486 279 485 278 485 273 484 272 483 264 478 249 473 240 472 239 472 240 471 240 473 240" pathLength="1" style="--t:1.704s;--l:0.065s"/>
+   <path d="M467 226L467 225" pathLength="1" style="--t:1.769s;--l:0.04s"/>
+   <path d="M440 228L439 228 438 233 435 238 431 242 428 248 428 250 425 255 425 259" pathLength="1" style="--t:1.77s;--l:0.04s"/>
+   <path d="M439 349L440 349 438 352 438 377 437 378 437 406 436 407 436 450 437 451 437 465 438 466 438 475 439 476 440 488 441 489 443 500 449 517 455 529 466 545 482 561 493 569 520 582 538 588 541 588 548 591 567 595" pathLength="1" style="--t:1.786s;--l:0.139s"/>
+   <path d="M231 274L231 273" pathLength="1" style="--t:1.925s;--l:0.04s"/>
+   <path d="M130 353L129 353" pathLength="1" style="--t:1.926s;--l:0.04s"/>
+   <path d="M247 118L257 116 267 111 275 103 279 96" pathLength="1" style="--t:1.927s;--l:0.04s"/>
+   <path d="M285 101L286 100" pathLength="1" style="--t:1.943s;--l:0.04s"/>
+   <path d="M290 108L296 108 297 107 297 106 298 107" pathLength="1" style="--t:1.944s;--l:0.04s"/>
+   <path d="M164 81L157 80 152 78 122 77 121 78 111 79 94 84 76 93 65 101 59 107 49 122 47 129 47 140 48 141 48 145 51 151 53 153 55 153 56 154 56 153 58 151 61 142 64 127 74 113 86 103" pathLength="1" style="--t:0.07s;--l:0.558s"/>
+   <path d="M126 141L130 136 133 128 142 119 145 112 145 111 146 111 151 109 157 109 163 107 170 107 171 108 190 108 191 109 197 108" pathLength="1" style="--t:0.628s;--l:0.227s"/>
+   <path d="M146 111L145 112 144 110 137 110 136 111 132 111 128 113 125 113 116 116 94 128 89 132 70 152 63 165 59 177 59 178 58 177 59 177 52 177 51 176 52 165 56 154 55 153" pathLength="1" style="--t:0.855s;--l:0.381s"/>
+   <path d="M51 176L51 177 51 178 52 177 51 177 51 185 52 186" pathLength="1" style="--t:1.236s;--l:0.045s"/>
+   <path d="M59 178L59 197 63 206 71 214 78 217 87 217 89 216" pathLength="1" style="--t:1.281s;--l:0.145s"/>
+   <path d="M106 263L108 260 109 252 110 251 110 233 109 232 108 224 102 209 101 200 100 199 101 178 108 159 114 149 120 143 126 141 127 142 127 159 129 166 133 174 143 184 151 188 158 190 162 190 163 191 167 191 170 189" pathLength="1" style="--t:1.426s;--l:0.524s"/>
+   <path d="M251 95L242 99 235 100 234 101 234 100 232 98 214 97 213 96 208 96 207 95 203 95 197 93 192 93 185 91 176 91 175 90 171 90 170 91 157 91 141 96 135 100" pathLength="1" style="--t:0.14s;--l:1.038s"/>
+   <path d="M174 163L172 156 172 149 173 148 173 145 179 134 189 124 195 120 204 116 229 108 232 106 234 101 235 100" pathLength="1" style="--t:1.178s;--l:0.772s"/>
+   <path d="M333 108L334 109 337 109 338 108 347 109 356 112 361 115 363 115 368 119 379 132 379 133 380 132 381 133 382 133 383 133 383 134 382 133 382 134 381 133 380 134 379 133 379 134 378 135 378 134 379 133 380 132 381 135 382 134 383 133 384 133 383 134 383 135 382 134 383 134 382 136 381 135 379 134 378 134 379 140 383 145 396 157 407 163 410 166 411 169 411 170 409 172 400 172 386 166 373 154 370 149 370 147" pathLength="1" style="--t:0.21s;--l:1.513s"/>
+   <path d="M384 133L388 137" pathLength="1" style="--t:1.723s;--l:0.04s"/>
+   <path d="M411 169L412 170 411 170 416 170 417 171 430 171 431 170" pathLength="1" style="--t:1.762s;--l:0.188s"/>
+   <path d="M265 336L268 339 269 342 269 350 265 358 256 362 256 363 255 362 256 362 252 362 251 361 247 361 246 362 244 360 238 362 232 368 231 371 224 376 223 376 223 377 222 376 214 376 213 377 213 376 203 372 193 372 191 371 186 365 186 360 187 358" pathLength="1" style="--t:0.28s;--l:0.274s"/>
+   <path d="M213 376L214 376 213 383 210 390 211 391 210 391 210 390 207 394 203 394 196 399 194 399 190 402 186 403 185 404 185 403 184 403 185 404 182 409 179 411 178 410 176 408 174 408 173 407 175 403 177 402 179 403 179 404 180 403 181 404 181 403 182 402 183 396" pathLength="1" style="--t:0.554s;--l:0.213s"/>
+   <path d="M182 402L182 403 181 404 180 405 179 404 180 403 181 403 182 403 183 403 182 402 184 403 186 403" pathLength="1" style="--t:0.767s;--l:0.045s"/>
+   <path d="M178 410L178 411 176 412 175 411 174 412 174 413 173 413 172 412 172 409 172 408 173 407 173 408 172 409 173 408 174 408" pathLength="1" style="--t:0.812s;--l:0.064s"/>
+   <path d="M174 412L173 413 172 413 172 412 172 414 173 413 175 413 174 412 176 412 179 411" pathLength="1" style="--t:0.876s;--l:0.04s"/>
+   <path d="M172 414L173 423 178 430" pathLength="1" style="--t:0.915s;--l:0.04s"/>
+   <path d="M192 418L196 420 206 420 220 415 240 414 268 403 300 396 306 393 308 393 320 385 320 379 319 378 303 377 302 376 299 371 293 369 287 369 286 370" pathLength="1" style="--t:0.951s;--l:0.375s"/>
+   <path d="M276 379L279 379 280 380 293 380 294 379 300 379 302 377 302 376 303 377" pathLength="1" style="--t:1.326s;--l:0.067s"/>
+   <path d="M306 366L307 365 311 365 316 367 320 367 323 368 325 372 326 373 331 374 338 383 337 400" pathLength="1" style="--t:1.393s;--l:0.12s"/>
+   <path d="M320 379L320 378 325 373 325 372 326 373" pathLength="1" style="--t:1.513s;--l:0.04s"/>
+   <path d="M320 378L319 378" pathLength="1" style="--t:1.538s;--l:0.04s"/>
+   <path d="M276 379L275 378 272 373 266 370 258 369 256 366 256 363" pathLength="1" style="--t:1.543s;--l:0.062s"/>
+   <path d="M258 369L253 375 253 376 253 377 252 376 248 373 247 371 247 365 246 364 246 363 246 362 245 363 246 364 245 364 245 363 244 363 245 364 246 363 245 363 244 365 243 364 244 363" pathLength="1" style="--t:1.605s;--l:0.109s"/>
+   <path d="M253 375L252 376 253 376 254 379 254 380 255 380 254 379 248 387 244 388 237 393 234 394 225 394 222 391 222 390 223 389 223 377 224 376 222 376" pathLength="1" style="--t:1.714s;--l:0.144s"/>
+   <path d="M222 390L221 391 211 391" pathLength="1" style="--t:1.858s;--l:0.04s"/>
+   <path d="M221 391L222 391" pathLength="1" style="--t:1.886s;--l:0.04s"/>
+   <path d="M255 380L261 383 269 383 274 379 275 378 275 379 274 379 276 379" pathLength="1" style="--t:1.89s;--l:0.06s"/>
+   <path d="M392 371L391 373 391 378 390 379 390 382 391 383 390 386 390 404 391 405 391 410 393 415" pathLength="1" style="--t:0.35s;--l:1.6s"/>
+   <path d="M368 387L367 388 367 399 366 400 366 403 361 414 361 417 359 422 359 432 362 441 362 445" pathLength="1" style="--t:0.42s;--l:1.53s"/>
+   <path d="M271 430L261 435 258 438 255 437 249 439 249 440 248 439 241 440 240 441 240 442 239 442 237 441 231 441 230 440 226 440 225 441" pathLength="1" style="--t:0.49s;--l:0.572s"/>
+   <path d="M239 442L240 441 240 443 239 442 241 447 243 449 245 449 248 451 249 450 249 440 248 439" pathLength="1" style="--t:1.062s;--l:0.337s"/>
+   <path d="M258 438L257 439 257 445 254 450 253 451 254 452 254 451 254 450 253 451 251 452 250 452 249 451 249 450 248 451 251 453 251 452 251 462 252 463" pathLength="1" style="--t:1.399s;--l:0.5s"/>
+   <path d="M258 455L254 452" pathLength="1" style="--t:1.899s;--l:0.051s"/>
+   <path d="M336 433L335 436 337 439 340 452 342 456" pathLength="1" style="--t:0.55s;--l:1.4s"/>
+   <path d="M201 537L201 538 201 539 202 538 201 537 201 536 198 534 191 533 190 532 172 531 171 530 158 530 157 529 132 530 131 531 123 531 122 532 115 532 114 533 103 534 99 536 88 538 76 542 47 555 17 575 1 590" pathLength="1" style="--t:0.55s;--l:0.702s"/>
+   <path d="M201 539L196 545 192 547 180 559 172 576 172 593 173 596 181 610 189 618 196 623 210 630 222 634 234 636 235 637 240 637 241 638 291 639 292 638 298 638 299 637 311 636 312 635" pathLength="1" style="--t:1.252s;--l:0.685s"/>
+   <path d="M203 538L202 538 201 538" pathLength="1" style="--t:1.937s;--l:0.04s"/>
+   </g>
+   <rect class="fillrest" x="0" y="0" width="570" height="642" fill="#fff"/>
+  </mask></defs>
+  <image href="assets/roy-face-dark-bold-burg.png" width="570" height="642" mask="url(#fm)"/>
+ </svg>
   <img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
  </div>
  <div class="teaser">
-  <div class="when">15.01.27</div>
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#4A141E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Scroll down"><path d="M5 9l7 7 7-7"/></svg>
  </div>
 </section>
@@ -227,6 +324,11 @@ var PAYBOX_URL = '';
  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){if(!started)begin();else kick()}else if(started&&!v.paused){v.pause()}},{threshold:0.2}).observe(box);
  window.addEventListener('load',function(){var r=box.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)begin()});
 })();
+</script>
+<script>
+(function(){var h=document.getElementById('hero');if(!h)return;var done=function(){h.classList.add('drawn')};
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
+ setTimeout(done,2500)})();
 </script>
 <script src="assets/disco.js" defer></script>
 </body>
