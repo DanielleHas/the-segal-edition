@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://daniellehas.github.io/the-segal-edition/og-preview.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/collage/tiles.webp">
+<link rel="preload" as="image" href="assets/collage-dance-poster0.jpg">
 <meta name="theme-color" content="#ECC8C4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -102,19 +102,10 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
 .gl-on .ball{visibility:hidden}
 .hero .disco-gl{z-index:3}
 .collage .frame{position:relative}
-.collage .tiles{display:block;width:100%;height:auto;aspect-ratio:2400/1684}
-.dancer{position:absolute;transform-origin:var(--ox) 100%;will-change:transform,opacity}
-.dancer img{display:block;width:100%;height:100%;transform-origin:var(--ox) 100%;will-change:transform;-webkit-user-drag:none;user-select:none}
-.stage.pre .dancer{opacity:0}
-.stage.go .dancer{animation:popin .62s cubic-bezier(.2,.9,.3,1.25) var(--in) both}
-.stage.go .dancer.g1 img{animation:g1 var(--d) ease-in-out calc(var(--in) + .62s) infinite}
-.stage.go .dancer.g2 img{animation:g2 var(--d) ease-in-out calc(var(--in) + .62s) infinite}
-.stage.go .dancer.g3 img{animation:g3 var(--d) ease-in-out calc(var(--in) + .62s) infinite}
-@keyframes popin{0%{opacity:0;transform:translateY(14%) scale(.2)}55%{opacity:1;transform:translateY(-5%) scale(1.07)}78%{transform:translateY(1.2%) scale(.97)}100%{opacity:1;transform:none}}
-@keyframes g1{0%,100%{transform:rotate(-2.6deg)}25%{transform:translateY(-3.2%) scale(1.01,.99)}50%{transform:rotate(2.6deg)}75%{transform:translateY(-3.2%) scale(1.01,.99)}}
-@keyframes g2{0%,100%{transform:translateX(-1.6%) rotate(1.8deg) scaleY(.985)}25%{transform:translateY(-3.6%)}50%{transform:translateX(1.6%) rotate(-1.8deg) scaleY(.985)}75%{transform:translateY(-3.6%)}}
-@keyframes g3{0%,100%{transform:scale(1.02,.975)}20%{transform:translateY(-4%) rotate(-2deg) scale(.99,1.015)}45%{transform:scale(1.02,.975)}70%{transform:translateY(-3%) rotate(2.4deg) scale(.99,1.015)}}
-@media (prefers-reduced-motion:reduce){.stage.pre .dancer{opacity:1}.stage .dancer,.stage .dancer img{animation:none!important}}
+.collage-video{display:block;width:100%;height:auto;aspect-ratio:1080/758;background:#ECC8C4;object-fit:cover;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to right,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
+ mask-image:linear-gradient(to right,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
 /* ---------- STICKY BAR ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;pointer-events:none;transform:translateY(160%);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .sticky.on{transform:none;opacity:1}
@@ -173,18 +164,10 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
  <div class="lbl">DRESS CODE</div>
  <h2>GLITZ <em>&amp;</em> GLAM</h2>
  <div class="dsub">Sparkle, shine, or bold patterns</div>
- <div class="collage"><div class="frame stage pre" data-collage role="img" aria-label="Dress code collage: ten friends dancing in glitz and glam party looks">
-  <img class="tiles" src="assets/collage/tiles.webp" width="2400" height="1684" alt="">
-  <div class="dancer g1" style="left:10.028%;top:13.107%;width:20.155%;height:64.786%;z-index:2;--d:0.90s;--in:0.00s;--ox:55.9%"><img src="assets/collage/chaser3.webp" alt="" draggable="false"></div>
-  <div class="dancer g2" style="left:78.541%;top:13.214%;width:14.540%;height:66.036%;z-index:3;--d:1.11s;--in:0.15s;--ox:45.1%"><img src="assets/collage/black-tee-guy.webp" alt="" draggable="false"></div>
-  <div class="dancer g3" style="left:61.544%;top:15.321%;width:22.838%;height:70.857%;z-index:4;--d:0.90s;--in:0.75s;--ox:48.7%"><img src="assets/collage/white-tank-girl.webp" alt="" draggable="false"></div>
-  <div class="dancer g2" style="left:55.202%;top:16.857%;width:22.462%;height:68.143%;z-index:5;--d:1.04s;--in:0.60s;--ox:37.3%"><img src="assets/collage/leopard-girl.webp" alt="" draggable="false"></div>
-  <div class="dancer g1" style="left:35.097%;top:15.036%;width:22.086%;height:75.929%;z-index:6;--d:1.11s;--in:0.90s;--ox:53.6%"><img src="assets/collage/blue-girl.webp" alt="" draggable="false"></div>
-  <div class="dancer g1" style="left:28.052%;top:23.714%;width:14.114%;height:57.821%;z-index:7;--d:1.18s;--in:0.45s;--ox:52.3%"><img src="assets/collage/brown-tee-guy.webp" alt="" draggable="false"></div>
-  <div class="dancer g3" style="left:19.153%;top:22.429%;width:18.275%;height:61.964%;z-index:8;--d:0.97s;--in:0.30s;--ox:43.8%"><img src="assets/collage/lace-girl.webp" alt="" draggable="false"></div>
-  <div class="dancer g2" style="left:19.178%;top:36.857%;width:18.701%;height:54.679%;z-index:9;--d:0.97s;--in:1.05s;--ox:54.6%"><img src="assets/collage/print-shirt-guy.webp" alt="" draggable="false"></div>
-  <div class="dancer g3" style="left:70.594%;top:33.929%;width:14.415%;height:59.107%;z-index:10;--d:1.18s;--in:1.20s;--ox:47.6%"><img src="assets/collage/pink-shirt-guy.webp" alt="" draggable="false"></div>
-  <div class="dancer g1" style="left:44.848%;top:29.464%;width:20.180%;height:58.607%;z-index:11;--d:1.04s;--in:1.35s;--ox:53.2%"><img src="assets/collage/bikini-girl.webp" alt="" draggable="false"></div>
+ <div class="collage"><div class="frame" data-collage role="img" aria-label="Dress code collage: ten friends dancing in glitz and glam party looks">
+  <video class="collage-video" muted loop playsinline webkit-playsinline preload="auto" poster="assets/collage-dance-poster0.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+   <source src="assets/collage-dance-blush.mp4" type="video/mp4">
+  </video>
  </div></div>
  <div class="swim">
    <span>There’s a pool, bring a swimsuit<br class="mbr"> if you feel like a dip</span>
@@ -221,14 +204,28 @@ var PAYBOX_URL = '';
 })();
 </script>
 <script>
-// dress-code collage: dancers pop in one by one when the section comes into view, then dance non-stop (pure CSS, no video)
+// dress-code collage: real dance video (blush baked in, plain H.264). Frames 0-80 = one-by-one entrance, then a seamless dance loop.
 (function(){
- var st=document.querySelector('[data-collage]');if(!st)return;
- function go(){if(st.classList.contains('go'))return;st.classList.remove('pre');st.classList.add('go')}
- if(!('IntersectionObserver' in window)){go();return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();io.disconnect()}})},{threshold:0.15});
- io.observe(st);
- window.addEventListener('load',function(){var r=st.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)go()});
+ var box=document.querySelector('[data-collage]');if(!box)return;
+ var v=box.querySelector('video'),LS=80/24,LE=224/24,started=false,tried=0;
+ v.muted=true;v.defaultMuted=true;v.loop=false;v.playsInline=true;
+ function play(){var p;try{p=v.play()}catch(e){}if(p&&p.catch)p.catch(function(){})}
+ function begin(){ if(started)return;started=true;try{v.currentTime=0}catch(e){}play();
+  // if the phone refuses to autoplay (Low Power Mode), show a full dancing frame and start on the first touch
+  setTimeout(function(){if(v.paused&&!document.hidden){v.poster='assets/collage-dance-poster.jpg'}},1800)}
+ var jumping=false;
+ function loopBack(){if(jumping)return;jumping=true;try{v.currentTime=LS}catch(e){}if(v.paused&&!v.ended||v.ended)play();setTimeout(function(){jumping=false},150)}
+ v.addEventListener('ended',function(){try{v.currentTime=LS}catch(e){}v.addEventListener('seeked',function f(){v.removeEventListener('seeked',f);play()})});
+ v.addEventListener('timeupdate',function(){if(v.currentTime>=LE-.1)loopBack()});
+ setInterval(function(){if(!v.paused&&v.currentTime>=LE-.08)loopBack()},25);
+ var vis=true;
+ function kick(){if(started&&vis&&v.paused&&!document.hidden){if(v.ended||v.currentTime<=0.05)try{v.currentTime=0}catch(e){}play()}}
+ ['touchstart','touchend','click','keydown','scroll','pointerdown'].forEach(function(ev){window.addEventListener(ev,kick,{passive:true})});
+ document.addEventListener('visibilitychange',kick);
+ window.addEventListener('pageshow',kick);
+ if(!('IntersectionObserver' in window)){begin();return}
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){if(!started)begin();else kick()}else if(started&&!v.paused){v.pause()}},{threshold:0.2}).observe(box);
+ window.addEventListener('load',function(){var r=box.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)begin()});
 })();
 </script>
 <script src="assets/disco.js" defer></script>
