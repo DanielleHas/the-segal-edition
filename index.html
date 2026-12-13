@@ -63,14 +63,17 @@ section{position:relative;text-align:center;overflow:hidden}
 /* live pen drawing of the portrait (mask reveal; mask is removed afterwards so the final art is the untouched PNG) */
 .facewrap{position:relative}
 .facewrap .draw{display:block;width:100%;height:auto;position:relative;z-index:2}
-.lensfill{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;clip-path:inset(0 0 100% 0);-webkit-clip-path:inset(0 0 100% 0);animation:lensin .5s ease-out 2.0s forwards}
-@keyframes lensin{0%{opacity:0;clip-path:inset(0 0 100% 0);-webkit-clip-path:inset(0 0 100% 0)}25%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}}
+.facewrap .lensfill{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.lensfill .shadeL,.lensfill .shadeR{stroke-dasharray:1 2;stroke-dashoffset:1}
+.lensfill .shadeL{animation:shade .45s ease-in-out 1.95s forwards}
+.lensfill .shadeR{animation:shade .45s ease-in-out 2.4s forwards}
+@keyframes shade{to{stroke-dashoffset:0}}
 .draw path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:pen var(--l) linear var(--t) forwards}
 @keyframes pen{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
 .draw .fillrest{opacity:0;animation:fillin .35s ease-out 1.85s forwards}
 @keyframes fillin{to{opacity:1}}
 .hero.drawn .draw image{mask:none;-webkit-mask:none}
-@media (prefers-reduced-motion:reduce){.lensfill{animation:none;opacity:1;clip-path:none;-webkit-clip-path:none}.draw image{mask:none;-webkit-mask:none}.draw path{animation:none}.glints i{animation:none!important}.chev{animation:none}}
+@media (prefers-reduced-motion:reduce){.lensfill .shadeL,.lensfill .shadeR{animation:none;stroke-dashoffset:0}.draw image{mask:none;-webkit-mask:none}.draw path{animation:none}.glints i{animation:none!important}.chev{animation:none}}
 /* soft mirror-ball light spots on the wall */
 .glints{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .glints i{position:absolute;width:var(--s);height:var(--s);border-radius:34%;background:radial-gradient(circle at 50% 50%,rgba(255,244,222,.95) 0,rgba(255,236,205,.55) 38%,rgba(255,228,190,0) 72%);opacity:var(--o);filter:blur(1.2px);transform:rotate(18deg);animation:glint var(--dur) ease-in-out var(--dl) infinite alternate}
@@ -170,7 +173,13 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
   <div class="eyebrow">TURNING 40</div>
   <img class="wm" src="assets/wm-title-burg.png" alt="THE SEGAL EDITION">
   <div class="face facewrap" role="img" aria-label="Roy, line-art portrait">
- <img class="lensfill" src="assets/roy-shades-fill.png?v=12" alt="" aria-hidden="true" draggable="false">
+ <svg class="lensfill" viewBox="0 0 570 642" aria-hidden="true" focusable="false">
+  <defs><mask id="lm" maskUnits="userSpaceOnUse" x="0" y="0" width="570" height="642">
+   <path class="shadeL" d="M148.8 249.3 210.5 301.1 200.1 324.0 118.6 255.6 91.6 264.6 184.5 342.6 168.8 361.0 73.4 281.0 57.8 299.5 145.6 373.2" pathLength="1" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+   <path class="shadeR" d="M321.2 215.0 370.4 256.3 366.4 282.2 292.2 219.9 267.0 228.1 352.9 300.2 338.5 317.4 244.6 238.6 229.9 255.6 322.5 333.3 299.0 342.9 215.5 272.8" pathLength="1" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <image href="assets/roy-shades-fill.png?v=13" width="570" height="642" mask="url(#lm)"/>
+ </svg>
  <svg class="draw" viewBox="0 0 570 642" aria-hidden="true">
   <defs><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="570" height="642">
    <g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
@@ -255,7 +264,7 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
    </g>
    <rect class="fillrest" x="0" y="0" width="570" height="642" fill="#fff"/>
   </mask></defs>
-  <image href="assets/roy-face-dark-bold-burg.png?v=12" width="570" height="642" mask="url(#fm)"/>
+  <image href="assets/roy-face-dark-bold-burg.png?v=13" width="570" height="642" mask="url(#fm)"/>
  </svg>
  </div>
   <img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
