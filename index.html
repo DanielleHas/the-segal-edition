@@ -61,12 +61,16 @@ section{position:relative;text-align:center;overflow:hidden}
 .chev{width:22px;height:22px;animation:bob 2s ease-in-out infinite;opacity:.75}
 @keyframes bob{50%{transform:translateY(5px)}}
 /* live pen drawing of the portrait (mask reveal; mask is removed afterwards so the final art is the untouched PNG) */
+.facewrap{position:relative}
+.facewrap .draw{display:block;width:100%;height:auto;position:relative;z-index:2}
+.lensfill{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;clip-path:inset(0 0 100% 0);-webkit-clip-path:inset(0 0 100% 0);animation:lensin .5s ease-out 2.0s forwards}
+@keyframes lensin{0%{opacity:0;clip-path:inset(0 0 100% 0);-webkit-clip-path:inset(0 0 100% 0)}25%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}}
 .draw path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:pen var(--l) linear var(--t) forwards}
 @keyframes pen{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
 .draw .fillrest{opacity:0;animation:fillin .35s ease-out 1.85s forwards}
 @keyframes fillin{to{opacity:1}}
 .hero.drawn .draw image{mask:none;-webkit-mask:none}
-@media (prefers-reduced-motion:reduce){.draw image{mask:none;-webkit-mask:none}.draw path{animation:none}.glints i{animation:none!important}.chev{animation:none}}
+@media (prefers-reduced-motion:reduce){.lensfill{animation:none;opacity:1;clip-path:none;-webkit-clip-path:none}.draw image{mask:none;-webkit-mask:none}.draw path{animation:none}.glints i{animation:none!important}.chev{animation:none}}
 /* soft mirror-ball light spots on the wall */
 .glints{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .glints i{position:absolute;width:var(--s);height:var(--s);border-radius:34%;background:radial-gradient(circle at 50% 50%,rgba(255,244,222,.95) 0,rgba(255,236,205,.55) 38%,rgba(255,228,190,0) 72%);opacity:var(--o);filter:blur(1.2px);transform:rotate(18deg);animation:glint var(--dur) ease-in-out var(--dl) infinite alternate}
@@ -165,7 +169,9 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
  <div class="stack">
   <div class="eyebrow">TURNING 40</div>
   <img class="wm" src="assets/wm-title-burg.png" alt="THE SEGAL EDITION">
-  <svg class="face draw" viewBox="0 0 570 642" role="img" aria-label="Roy, line-art portrait">
+  <div class="face facewrap" role="img" aria-label="Roy, line-art portrait">
+ <img class="lensfill" src="assets/roy-shades-fill.png?v=12" alt="" aria-hidden="true" draggable="false">
+ <svg class="draw" viewBox="0 0 570 642" aria-hidden="true">
   <defs><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="570" height="642">
    <g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
    <path d="M235 31L251 29 252 30 256 30 263 32 274 38 284 48 289 56 293 70 293 86 291 90 291 95 290 96 289 97 290 97 290 96 291 97 290 97 286 100 283 98 281 98 279 96 280 82 278 75 273 66 263 56 254 50 237 43 229 42 228 41 214 41 213 42 201 44 195 46 193 48 189 49 184 53 181 54 171 65" pathLength="1" style="--t:0.0s;--l:0.118s"/>
@@ -249,8 +255,9 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
    </g>
    <rect class="fillrest" x="0" y="0" width="570" height="642" fill="#fff"/>
   </mask></defs>
-  <image href="assets/roy-face-dark-bold-burg.png?v=11" width="570" height="642" mask="url(#fm)"/>
+  <image href="assets/roy-face-dark-bold-burg.png?v=12" width="570" height="642" mask="url(#fm)"/>
  </svg>
+ </div>
   <img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
   <a class="cta heroCta" id="heroCta" href="#paybox" data-paybox target="_blank" rel="noopener">GET YOUR TICKET</a>
  </div>
