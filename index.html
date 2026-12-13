@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://the-segal-edition.github.io/og-preview.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/collage-dance-poster0.jpg">
+<link rel="preload" as="image" href="assets/collage-dance-poster0.jpg?v=8">
 <meta name="theme-color" content="#ECC8C4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -52,13 +52,13 @@ section{position:relative;text-align:center;overflow:hidden}
 .br1{width:225px;right:-96px;bottom:99px;transform:rotate(8deg)}
 .hero .stack{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-top:0;position:relative;z-index:4}
 .wm{display:block;width:min(62%,300px)}
-.hero .stack{padding-top:0;padding-bottom:clamp(24px,12svh,110px)}
+.hero .stack{padding-top:0;padding-bottom:calc(clamp(24px,12svh,110px) + 64px + env(safe-area-inset-bottom))}
 .eyebrow{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.46em;text-indent:.46em;color:rgba(74,20,30,.72);margin-bottom:clamp(12px,2.4svh,20px);transform:translateY(-16px)}
 .face{display:block;width:min(44%,230px,24svh);height:auto;margin-top:clamp(14px,3svh,26px);overflow:visible}
-.slogwrap{position:relative;width:100%;display:flex;justify-content:center}
 .slogan{display:block;width:min(78%,360px);margin-top:clamp(14px,2.8svh,24px)}
-.teaser{height:22px;box-sizing:content-box;position:relative;z-index:4;width:100%;padding:0 0 calc(116px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
-.chev{position:absolute;top:calc(100% + clamp(44px,7svh,68px));left:50%;margin-left:-11px;width:22px;height:22px;animation:bob 2s ease-in-out infinite;opacity:.75}
+.teaser{position:absolute;z-index:4;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.hero .heroCta{margin-top:clamp(20px,3.6svh,30px);padding:13px 30px;background:var(--burg);color:var(--white);border:1px solid rgba(236,200,196,.55);font-size:15px;letter-spacing:.2em;text-indent:.2em;box-shadow:0 10px 26px rgba(40,8,14,.38),0 2px 6px rgba(40,8,14,.25);position:relative;z-index:5}
+.chev{width:22px;height:22px;animation:bob 2s ease-in-out infinite;opacity:.75}
 @keyframes bob{50%{transform:translateY(5px)}}
 /* live pen drawing of the portrait (mask reveal; mask is removed afterwards so the final art is the untouched PNG) */
 .draw path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:pen var(--l) linear var(--t) forwards}
@@ -69,13 +69,13 @@ section{position:relative;text-align:center;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.draw image{mask:none;-webkit-mask:none}.draw path{animation:none}.glints i{animation:none!important}.chev{animation:none}}
 /* soft mirror-ball light spots on the wall */
 .glints{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.glints i{position:absolute;width:var(--s);height:var(--s);border-radius:34%;background:radial-gradient(circle at 50% 50%,rgba(255,246,244,.95) 0,rgba(255,240,238,.55) 38%,rgba(255,236,234,0) 72%);opacity:var(--o);filter:blur(1.2px);transform:rotate(18deg);animation:glint var(--dur) ease-in-out var(--dl) infinite alternate}
+.glints i{position:absolute;width:var(--s);height:var(--s);border-radius:34%;background:radial-gradient(circle at 50% 50%,rgba(255,244,222,.95) 0,rgba(255,236,205,.55) 38%,rgba(255,228,190,0) 72%);opacity:var(--o);filter:blur(1.2px);transform:rotate(18deg);animation:glint var(--dur) ease-in-out var(--dl) infinite alternate}
 @keyframes glint{0%{transform:translate(0,0) rotate(18deg) scale(.9);opacity:calc(var(--o)*.35)}50%{opacity:var(--o)}100%{transform:translate(var(--dx),var(--dy)) rotate(30deg) scale(1.12);opacity:calc(var(--o)*.5)}}
 @media (max-width:899px) and (max-height:760px){
  .tl1{width:180px;left:-92px;top:-70px}.tl2{width:128px;left:-74px;top:74px}
  .tr1{width:158px;right:-82px;top:-66px}.tr2{width:160px;right:-90px;top:50px}
- .bl1{width:180px;left:-112px;bottom:66px}.bl2{width:170px;left:-82px;bottom:-60px}
- .br1{width:192px;right:-100px;bottom:92px}.br2{width:150px;right:-84px;bottom:-58px}
+ .bl1{width:180px;left:-112px;bottom:-6px}.bl2{width:170px;left:-82px;bottom:-128px}
+ .br1{width:192px;right:-100px;bottom:16px}.br2{width:150px;right:-84px;bottom:-124px}
 }
 /* ---------- 2 DETAILS ---------- */
 .details{background:var(--char);color:var(--cream);padding:64px 18px 72px}
@@ -109,6 +109,16 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
 .tickets .ball.b{width:108px;right:-70px;top:96px}
 .tickets .ball.c{width:150px;left:-80px;bottom:-34px;top:auto}
 
+/* warm light rays sweeping out of the spinning balls */
+.rays{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ray{position:absolute;border-radius:50%;opacity:var(--ro,.9);mix-blend-mode:normal;
+ background:repeating-conic-gradient(from var(--a0,0deg),rgba(255,242,216,0) 0 11deg,rgba(255,242,216,var(--rb,.20)) 11deg 13.5deg,rgba(243,213,165,0) 13.5deg 29deg,rgba(243,213,165,var(--rb,.20)) 29deg 31deg,rgba(255,242,216,0) 31deg 52deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 0,transparent 16%,#000 28%,rgba(0,0,0,.55) 52%,transparent 72%);mask-image:radial-gradient(circle,transparent 0,transparent 16%,#000 28%,rgba(0,0,0,.55) 52%,transparent 72%);
+ animation:rayspin var(--rd,70s) linear infinite;will-change:transform}
+@keyframes rayspin{to{transform:rotate(360deg)}}
+.rays.dark .ray{--rb:.16;filter:blur(.4px)}
+.rays .spot{position:absolute;border-radius:30%;background:radial-gradient(circle,rgba(255,242,216,.9) 0,rgba(243,213,165,.45) 40%,rgba(243,213,165,0) 72%);opacity:var(--o,.3);filter:blur(1px);animation:glint var(--dur,22s) ease-in-out var(--dl,0s) infinite alternate}
+@media (prefers-reduced-motion:reduce){.ray,.rays .spot{animation:none!important}}
 /* live layers */
 .disco-gl{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .gl-on .ball{visibility:hidden}
@@ -119,9 +129,10 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
  mask-image:linear-gradient(to right,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
  -webkit-mask-composite:source-in;mask-composite:intersect}
 /* ---------- STICKY BAR ---------- */
-.sticky{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;pointer-events:none;transform:translateY(160%);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.sticky{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));z-index:50;display:flex;justify-content:center;pointer-events:none;transform:translateY(-190%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .sticky.on{transform:none;opacity:1}
-.sticky a{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;padding:13px 30px;background:var(--burg);color:var(--white);border:1px solid rgba(236,200,196,.55);border-radius:40px;text-decoration:none;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;box-shadow:0 10px 26px rgba(40,8,14,.38),0 2px 6px rgba(40,8,14,.25)}
+.sticky a{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;background:var(--burg);color:var(--white);border:1px solid rgba(236,200,196,.55);border-radius:40px;text-decoration:none;font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;box-shadow:0 10px 26px rgba(40,8,14,.30),0 2px 6px rgba(40,8,14,.2);transition:background .3s,color .3s,border-color .3s}
+.sticky.dark a{background:var(--blush);color:var(--burg);border-color:rgba(74,20,30,.35);box-shadow:0 10px 26px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.25)}
 @media(min-width:900px){
  .tl2{width:300px;left:-120px;top:110px}
  .tl1{width:410px;left:-170px;top:-140px}
@@ -140,14 +151,14 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
 <!-- 1 HERO -->
 <section class="hero" id="hero" data-disco data-disco-overflow="360">
  <div class="hballs" aria-hidden="true">
-  <img class="ball hb back tl2" src="assets/disco-silver.png" alt="">
-  <img class="ball hb front tl1" src="assets/disco-silver.png" alt="">
-  <img class="ball hb back tr1" src="assets/disco-silver.png" alt="">
-  <img class="ball hb front tr2" src="assets/disco-silver.png" alt="">
-  <img class="ball hb back bl1" src="assets/disco-silver.png" alt="">
-  <img class="ball hb front bl2" src="assets/disco-silver.png" alt="">
-  <img class="ball hb back br2" src="assets/disco-silver.png" alt="">
-  <img class="ball hb front br1" src="assets/disco-silver.png" alt="">
+  <img class="ball hb back tl2" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb front tl1" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb back tr1" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb front tr2" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb back bl1" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb front bl2" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb back br2" src="assets/disco-gold-bronze.png" alt="">
+  <img class="ball hb front br1" src="assets/disco-gold-bronze.png" alt="">
  </div>
  <div class="glints" aria-hidden="true"><i style="left:8%;top:17%;--s:46px;--o:.46;--dx:22px;--dy:14px;--dur:19s;--dl:-3s"></i><i style="left:30%;top:9%;--s:26px;--o:.40;--dx:-16px;--dy:20px;--dur:23s;--dl:-9s"></i><i style="left:63%;top:13%;--s:38px;--o:.43;--dx:18px;--dy:-12px;--dur:21s;--dl:-5s"></i><i style="left:84%;top:30%;--s:52px;--o:.40;--dx:-20px;--dy:16px;--dur:26s;--dl:-12s"></i><i style="left:12%;top:41%;--s:30px;--o:.40;--dx:14px;--dy:-18px;--dur:22s;--dl:-7s"></i><i style="left:76%;top:52%;--s:34px;--o:.38;--dx:-18px;--dy:-14px;--dur:24s;--dl:-14s"></i><i style="left:44%;top:60%;--s:22px;--o:.35;--dx:20px;--dy:12px;--dur:20s;--dl:-2s"></i><i style="left:22%;top:67%;--s:40px;--o:.38;--dx:-12px;--dy:-16px;--dur:27s;--dl:-16s"></i><i style="left:55%;top:24%;--s:20px;--o:.32;--dx:-14px;--dy:14px;--dur:18s;--dl:-10s"></i><i style="left:91%;top:71%;--s:28px;--o:.35;--dx:-10px;--dy:-20px;--dur:25s;--dl:-6s"></i> </div>
  <div class="stack">
@@ -239,10 +250,12 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
   </mask></defs>
   <image href="assets/roy-face-dark-bold-burg.png" width="570" height="642" mask="url(#fm)"/>
  </svg>
-  <div class="slogwrap"><img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
-  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#4A141E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Scroll down"><path d="M5 9l7 7 7-7"/></svg></div>
+  <img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
+  <a class="cta heroCta" id="heroCta" href="#paybox" data-paybox target="_blank" rel="noopener">GET YOUR TICKET</a>
  </div>
- <div class="teaser" aria-hidden="true"></div>
+ <div class="teaser" aria-hidden="true">
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#4A141E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+ </div>
 </section>
 
 <!-- 2 DETAILS & LINEUP -->
@@ -262,8 +275,8 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
  <h2>GLITZ <em>&amp;</em> GLAM</h2>
  <div class="dsub">Sparkle, shine, or bold patterns</div>
  <div class="collage"><div class="frame" data-collage role="img" aria-label="Dress code collage: ten friends dancing in glitz and glam party looks">
-  <video class="collage-video" muted loop playsinline webkit-playsinline preload="auto" poster="assets/collage-dance-poster0.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-   <source src="assets/collage-dance-blush.mp4" type="video/mp4">
+  <video class="collage-video" muted loop playsinline webkit-playsinline preload="auto" poster="assets/collage-dance-poster0.jpg?v=8" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+   <source src="assets/collage-dance-blush.mp4?v=8" type="video/mp4">
   </video>
  </div></div>
  <div class="swim">
@@ -273,15 +286,15 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
 
 <!-- 4 TICKETS -->
 <section class="tickets" id="tickets" data-disco data-disco-dark>
- <img class="ball a" src="assets/disco-silver.png" alt="">
- <img class="ball b" src="assets/disco-silver.png" alt="">
- <img class="ball c" src="assets/disco-silver.png" alt="">
+ <img class="ball a" src="assets/disco-gold-bronze.png" alt="">
+ <img class="ball b" src="assets/disco-gold-bronze.png" alt="">
+ <img class="ball c" src="assets/disco-gold-bronze.png" alt="">
  <div class="lines"><span>ADULTS ONLY · PARTNERS WELCOME</span><span>LIMITED TICKETS</span></div>
  <a class="cta" href="#paybox" data-paybox target="_blank" rel="noopener">GET YOUR TICKET</a>
 </section>
 
 <!-- FLOATING CTA -->
-<div class="sticky on" id="sticky">
+<div class="sticky" id="sticky" aria-hidden="true">
  <a href="#paybox" data-paybox target="_blank" rel="noopener">GET YOUR TICKET</a>
 </div>
 <style>@media(min-width:900px){.mbr{display:none}}</style>
@@ -293,11 +306,17 @@ var PAYBOX_URL = '';
  [].forEach.call(document.querySelectorAll('[data-paybox]'),function(a){
   if(PAYBOX_URL){a.href=PAYBOX_URL}else{a.removeAttribute('target');a.removeAttribute('rel')}
  });
- // floating CTA: visible from the first screen, hides while the main ticket button (section 4) is on screen
- var bar=document.getElementById('sticky'),link=bar.querySelector('a');
+ // top-sticky CTA: hidden while the hero button or the section-4 button is on screen; blush pill over dark bands, burgundy pill over light bands
+ var bar=document.getElementById('sticky'),link=bar.querySelector('a'),heroIn=true,endIn=false,raf=0;
+ var darks=[document.getElementById('details'),document.getElementById('tickets')];
+ function upd(){raf=0;var on=!heroIn&&!endIn;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');link.tabIndex=on?0:-1;
+  var y=40,dk=false;darks.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>y)dk=true});bar.classList.toggle('dark',dk)}
+ function sched(){if(!raf)raf=requestAnimationFrame(upd)}
  if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){var hide=es[0].isIntersecting;bar.classList.toggle('on',!hide);bar.setAttribute('aria-hidden',hide?'true':'false');link.tabIndex=hide?-1:0},{threshold:0.4}).observe(document.querySelector('#tickets .cta'));
+  new IntersectionObserver(function(es){heroIn=es[0].isIntersecting;sched()},{threshold:0,rootMargin:'-8px 0px 0px 0px'}).observe(document.getElementById('heroCta'));
+  new IntersectionObserver(function(es){endIn=es[0].isIntersecting;sched()},{threshold:0}).observe(document.querySelector('#tickets .cta'));
  }
+ window.addEventListener('scroll',sched,{passive:true});window.addEventListener('resize',sched);sched();
 })();
 </script>
 <script>
@@ -311,7 +330,7 @@ var PAYBOX_URL = '';
  function play(){var p;try{p=v.play()}catch(e){}if(p&&p.catch)p.catch(function(){})}
  function begin(){ if(started)return;started=true;try{v.currentTime=0}catch(e){}play();
   // if the phone refuses to autoplay (Low Power Mode), show a full dancing frame and start on the first touch
-  setTimeout(function(){if(v.paused&&!document.hidden){v.poster='assets/collage-dance-poster.jpg'}},1800)}
+  setTimeout(function(){if(v.paused&&!document.hidden){v.poster='assets/collage-dance-poster.jpg?v=8'}},1800)}
  var jumping=false;
  function loopBack(){if(jumping)return;jumping=true;try{v.currentTime=LS}catch(e){}if(v.paused&&!v.ended||v.ended)play();setTimeout(function(){jumping=false},150)}
  v.addEventListener('ended',function(){try{v.currentTime=LS}catch(e){}v.addEventListener('seeked',function f(){v.removeEventListener('seeked',f);play()})});
@@ -351,6 +370,27 @@ var PAYBOX_URL = '';
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
  setTimeout(done,2500)})();
 </script>
-<script src="assets/disco.js" defer></script>
+<script>
+// warm light rays centred on each large spinning ball (decorative, behind text)
+(function(){
+ function build(sec,dark){
+  var layer=document.createElement('div');layer.className='rays'+(dark?' dark':'');layer.setAttribute('aria-hidden','true');sec.insertBefore(layer,sec.firstChild);
+  function lay(){
+   layer.innerHTML='';var sr=sec.getBoundingClientRect();
+   var balls=[].slice.call(sec.querySelectorAll('img.ball')).filter(function(b){return dark||b.classList.contains('front')||b.offsetWidth>=190});
+   balls.forEach(function(b,i){
+    var r=b.getBoundingClientRect(),w=b.offsetWidth,sz=w*3.3,d=document.createElement('i');d.className='ray';
+    d.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(r.left+r.width/2-sr.left-sz/2)+'px;top:'+(r.top+r.height/2-sr.top-sz/2)+'px;--a0:'+(i*47)+'deg;--rd:'+(54+i*13)+'s;animation-direction:'+(i%2?'reverse':'normal');
+    layer.appendChild(d);
+   });
+  }
+  lay();window.addEventListener('resize',function(){lay()});if(window.ResizeObserver)new ResizeObserver(function(){lay()}).observe(sec);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
+ }
+ var h=document.getElementById('hero'),t=document.getElementById('tickets');
+ if(h)build(h,false);if(t)build(t,true);
+})();
+</script>
+<script src="assets/disco.js?v=8" defer></script>
 </body>
 </html>
