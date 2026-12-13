@@ -53,11 +53,12 @@ section{position:relative;text-align:center;overflow:hidden}
 .hero .stack{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-top:0;position:relative;z-index:4}
 .wm{display:block;width:min(62%,300px)}
 .hero .stack{padding-top:0;padding-bottom:clamp(24px,12svh,110px)}
-.eyebrow{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.46em;text-indent:.46em;color:rgba(74,20,30,.72);margin-bottom:clamp(12px,2.4svh,20px)}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.46em;text-indent:.46em;color:rgba(74,20,30,.72);margin-bottom:clamp(12px,2.4svh,20px);transform:translateY(-16px)}
 .face{display:block;width:min(44%,230px,24svh);height:auto;margin-top:clamp(14px,3svh,26px);overflow:visible}
+.slogwrap{position:relative;width:100%;display:flex;justify-content:center}
 .slogan{display:block;width:min(78%,360px);margin-top:clamp(14px,2.8svh,24px)}
-.teaser{position:relative;z-index:4;width:100%;padding:0 0 calc(116px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
-.chev{width:22px;height:22px;animation:bob 2s ease-in-out infinite;opacity:.75}
+.teaser{height:22px;box-sizing:content-box;position:relative;z-index:4;width:100%;padding:0 0 calc(116px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.chev{position:absolute;top:calc(100% + clamp(44px,7svh,68px));left:50%;margin-left:-11px;width:22px;height:22px;animation:bob 2s ease-in-out infinite;opacity:.75}
 @keyframes bob{50%{transform:translateY(5px)}}
 /* live pen drawing of the portrait (mask reveal; mask is removed afterwards so the final art is the untouched PNG) */
 .draw path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:pen var(--l) linear var(--t) forwards}
@@ -238,11 +239,10 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
   </mask></defs>
   <image href="assets/roy-face-dark-bold-burg.png" width="570" height="642" mask="url(#fm)"/>
  </svg>
-  <img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
+  <div class="slogwrap"><img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
+  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#4A141E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Scroll down"><path d="M5 9l7 7 7-7"/></svg></div>
  </div>
- <div class="teaser">
-  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#4A141E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Scroll down"><path d="M5 9l7 7 7-7"/></svg>
- </div>
+ <div class="teaser" aria-hidden="true"></div>
 </section>
 
 <!-- 2 DETAILS & LINEUP -->
