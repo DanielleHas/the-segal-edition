@@ -271,7 +271,7 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
  </svg>
  </div>
   <img class="slogan" src="assets/wm-slogan-burg.png" alt="LIMITED EDITION. UNLIMITED CHARACTER.">
-  <a class="cta heroCta" id="heroCta" href="#rsvp" data-paybox data-rsvp role="button" aria-haspopup="dialog">RSVP</a>
+  <a class="cta heroCta" id="heroCta" href="#rsvp" data-paybox data-rsvp role="button" aria-haspopup="dialog">COUNT ME IN</a>
  </div>
  <div class="teaser" aria-hidden="true">
   <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#4A141E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
@@ -310,7 +310,7 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
  <img class="ball b" src="assets/disco-gold-bronze.png" alt="">
  <img class="ball c" src="assets/disco-gold-bronze.png" alt="">
  <div class="lines"><span>ADULTS ONLY · PARTNERS WELCOME</span><span>LIMITED TICKETS</span></div>
- <a class="cta" href="#rsvp" data-paybox data-rsvp role="button" aria-haspopup="dialog">RSVP</a>
+ <a class="cta" href="#rsvp" data-paybox data-rsvp role="button" aria-haspopup="dialog">COUNT ME IN</a>
 </section>
 
 <!-- RSVP SHEET -->
@@ -357,7 +357,7 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
 
 <!-- FLOATING CTA -->
 <div class="sticky" id="sticky" aria-hidden="true">
- <a href="#rsvp" data-paybox data-rsvp role="button" aria-haspopup="dialog">RSVP</a>
+ <a href="#rsvp" data-paybox data-rsvp role="button" aria-haspopup="dialog">COUNT ME IN</a>
 </div>
 <style>
 /* ---------- RSVP sheet ---------- */
@@ -438,7 +438,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwXf4jWHXl07w59sE0R
 (function(){
  var rsvpMode=(MODE!=='tickets');
  [].forEach.call(document.querySelectorAll('[data-paybox]'),function(a){
-  if(rsvpMode){a.setAttribute('href','#rsvp');a.textContent='RSVP';a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.removeAttribute('target');a.removeAttribute('rel')}
+  if(rsvpMode){a.setAttribute('href','#rsvp');a.textContent='COUNT ME IN';a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.removeAttribute('target');a.removeAttribute('rel')}
   else{a.textContent='GET YOUR TICKET';a.removeAttribute('role');a.removeAttribute('aria-haspopup');a.removeAttribute('data-rsvp');
    if(PAYBOX_URL){a.href=PAYBOX_URL;a.target='_blank';a.rel='noopener'}else{a.setAttribute('href','#paybox');a.removeAttribute('target');a.removeAttribute('rel')}}
  });
