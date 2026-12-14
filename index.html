@@ -344,7 +344,14 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
    <div class="rv-spark" aria-hidden="true">✨</div>
    <h2 class="rv-h" id="rvDoneH"></h2>
    <p class="rv-names" id="rvDoneP"></p>
-   <button type="button" class="rv-go" data-rv-close style="margin-top:26px">CLOSE</button>
+   <div class="rv-cal" id="rvCal" hidden>
+    <button type="button" class="rv-calbtn" id="rvCalBtn" aria-expanded="false" aria-controls="rvCalOpts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2.5v3M13.5 2.5v3"/></svg>ADD TO CALENDAR</button>
+    <div class="rv-calopts" id="rvCalOpts" hidden>
+     <a class="rv-calopt" id="rvCalG" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Segal%E2%80%99s%2040th%20%C2%B7%20The%20Segal%20Edition&dates=20270115T200000%2F20270116T020000&ctz=Asia%2FJerusalem&location=Yarka&details=Glitz%20%26%20Glam%20dress%20code.%20Exact%20location%20will%20be%20sent%20closer%20to%20the%20date." target="_blank" rel="noopener">Google Calendar</a>
+     <a class="rv-calopt" id="rvCalA" href="assets/segal-40th.ics">Apple Calendar</a>
+    </div>
+   </div>
+   <button type="button" class="rv-go" id="rvClose" data-rv-close style="margin-top:26px">CLOSE</button>
   </div>
  </div>
 </div>
@@ -355,6 +362,18 @@ h2 em{font-family:var(--italic);font-style:italic;letter-spacing:0}
 </div>
 <style>
 /* ---------- RSVP sheet ---------- */
+/* add to calendar (thank-you state, attending only) */
+.rv-cal{margin-top:24px}
+.rv-cal[hidden]{display:none}
+.rv-calbtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 20px;border-radius:40px;border:1.5px solid var(--burg);background:transparent;color:var(--burg);font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:.2em;text-indent:.2em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.rv-calbtn svg{width:18px;height:18px;flex:none}
+.rv-calbtn[aria-expanded="true"]{background:rgba(74,20,30,.07)}
+.rv-calopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;animation:rvIn .3s ease both}
+.rv-calopts[hidden]{display:none}
+.rv-calopt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;border-radius:40px;background:var(--white);border:1px solid rgba(74,20,30,.22);color:var(--burg);text-decoration:none;font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.rv-calopt:active{background:rgba(74,20,30,.06)}
+.rv.sent .rv-cal:not([hidden]) ~ .rv-go{margin-top:12px}
+
 .rsvpLock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .rv{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;font-family:var(--serif)}
 .rv.open{visibility:visible;pointer-events:auto}
@@ -440,7 +459,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwXf4jWHXl07w59sE0R
    setTimeout(function(){var t=att?nameIn:pills[0];try{t.focus({preventScroll:true})}catch(x){}},60)}
   function close(){if(!rv.classList.contains('open'))return;rv.classList.remove('open');rv.setAttribute('aria-hidden','true');
    unlock();try{lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}catch(x){}}
-  function reset(){rv.classList.remove('sent');att='';subId='';pills.forEach(function(p){p.setAttribute('aria-checked','false')});step.classList.remove('show');
+  function reset(){rv.classList.remove('sent');document.getElementById('rvCal').hidden=true;calToggle(false);att='';subId='';pills.forEach(function(p){p.setAttribute('aria-checked','false')});step.classList.remove('show');
    nameIn.value='';guests.innerHTML='';err.className='rv-err';err.textContent='';hp.value='';go.disabled=false;go.textContent='SEND RSVP';busy=false;card.scrollTop=0;nameIn.classList.remove('bad')}
   function setAtt(v){att=v;pills.forEach(function(p){p.setAttribute('aria-checked',p.getAttribute('data-att')===v?'true':'false')});
    gwrap.style.display=(v==='Yes')?'':'none';step.classList.add('show');
@@ -453,6 +472,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwXf4jWHXl07w59sE0R
    if(focus){try{d.querySelector('input').focus()}catch(x){}}}
   function showErr(m){err.textContent=m;err.className='rv-err show'}
   function clean(v){return String(v||'').replace(/\s+/g,' ').trim().slice(0,80)}
+  function calToggle(on){var b=document.getElementById('rvCalBtn'),o=document.getElementById('rvCalOpts');b.setAttribute('aria-expanded',on?'true':'false');o.hidden=!on}
   function submit(e){e.preventDefault();if(busy)return;
    err.className='rv-err';nameIn.classList.remove('bad');
    var name=clean(nameIn.value);
@@ -475,11 +495,13 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwXf4jWHXl07w59sE0R
    document.getElementById('rvDoneH').textContent=yes?'Thank you! See you on the dance floor':'We\'ll miss you';
    document.getElementById('rvDoneP').textContent=yes?(function(){var a=[name].concat(gl),t=a.length>1?a.slice(0,-1).join(', ')+' & '+a[a.length-1]:a[0];return 'We\'ve got '+t+' on the list. Can\'t wait to celebrate with you.'})():'Thank you for letting us know. We\'ll be thinking of you.';
    rv.classList.add('sent');card.scrollTop=0;
-   var sp=rv.querySelector('.rv-spark');sp.style.display=yes?'':'none'}
+   var sp=rv.querySelector('.rv-spark');sp.style.display=yes?'':'none';
+   document.getElementById('rvCal').hidden=!yes;calToggle(false)}
   [].forEach.call(document.querySelectorAll('[data-rsvp]'),function(a){a.addEventListener('click',open)});
   rv.addEventListener('click',function(e){var t=e.target;while(t&&t!==rv){if(t.hasAttribute&&t.hasAttribute('data-rv-close')){close();return}t=t.parentNode}});
   pills.forEach(function(p){p.addEventListener('click',function(){setAtt(p.getAttribute('data-att'))})});
   addBtn.addEventListener('click',function(){addGuest(true)});
+  document.getElementById('rvCalBtn').addEventListener('click',function(){var on=this.getAttribute('aria-expanded')!=='true';calToggle(on);if(on)setTimeout(function(){try{card.scrollTo({top:card.scrollHeight,behavior:'smooth'})}catch(x){card.scrollTop=card.scrollHeight}},60)});
   guests.addEventListener('click',function(e){var t=e.target;while(t&&t!==guests){if(t.className==='rv-rm'){guests.removeChild(t.parentNode);addBtn.style.display='';return}t=t.parentNode}});
   form.addEventListener('submit',submit);
   document.addEventListener('keydown',function(e){if(!rv.classList.contains('open'))return;
